@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>All Properties | Vertex Property Consultants</title>
+  <meta name="description" content="Browse verified property listings in Indore — apartments, villas, commercial spaces, and residential plots.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="config.js"></script>
+  <script src="properties.js"></script>
+  <script>
+    (function () {
+      if (typeof SITE_CONFIG === "undefined") return;
+      const properties = typeof PROPERTIES_CONFIG !== "undefined" ? PROPERTIES_CONFIG : {};
+      const { site, theme } = SITE_CONFIG;
+      const head = document.head;
+      document.title = properties?.page?.seoTitle || `All Properties | ${site.name}`;
+      const desc = properties?.page?.seoDescription;
+      if (desc) {
+        let el = head.querySelector('meta[name="description"]');
+        if (el) el.content = desc;
+      }
+      if (theme?.fonts?.googleFontsUrl) {
+        const pc1 = document.createElement("link");
+        pc1.rel = "preconnect";
+        pc1.href = "https://fonts.googleapis.com";
+        head.appendChild(pc1);
+        const pc2 = document.createElement("link");
+        pc2.rel = "preconnect";
+        pc2.href = "https://fonts.gstatic.com";
+        pc2.crossOrigin = "anonymous";
+        head.appendChild(pc2);
+        const fl = document.createElement("link");
+        fl.rel = "stylesheet";
+        fl.href = theme.fonts.googleFontsUrl;
+        head.appendChild(fl);
+      }
+    })();
+  </script>
+</head>
+<body class="portfolio-page-body">
+  <a href="#portfolio-main" class="skip-link">Skip to properties</a>
+
+  <header class="navbar navbar--portfolio-page is-scrolled" id="navbar" aria-label="Property navigation">
+    <div class="navbar__inner container">
+      <a href="index.html#properties" class="navbar__logo" id="navbar-logo"></a>
+      <nav class="navbar__nav navbar__nav--portfolio-only" id="navbar-nav" aria-label="Property collections"></nav>
+      <a href="index.html#contact" class="navbar__cta btn btn--primary btn--sm" id="navbar-cta"></a>
+      <button class="navbar__toggle" id="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="navbar__mobile" id="navbar-mobile" aria-hidden="true">
+    <button class="navbar__mobile-close" id="navbar-mobile-close" type="button" aria-label="Close navigation">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <nav class="navbar__mobile-nav" id="navbar-mobile-nav"></nav>
+  </div>
+
+  <main id="portfolio-main" class="portfolio">
+    <div class="portfolio__hero">
+      <div class="container">
+        <a href="index.html#properties" class="portfolio__back" id="portfolio-back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span id="portfolio-back-label">Back to Home</span>
+        </a>
+        <h1 class="portfolio__title" id="portfolio-page-title">All Properties</h1>
+        <p class="portfolio__subtitle" id="portfolio-page-subtitle"></p>
+      </div>
+
+      <div class="portfolio__categories-wrap" id="portfolio-categories-wrap">
+        <div class="container">
+          <div class="portfolio__categories" id="portfolio-categories" role="tablist" aria-label="Property categories"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="portfolio__grid" id="portfolio-items-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer footer--minimal" id="footer" aria-label="Footer"></footer>
+
+  <div class="gallery-modal property-photos-modal" id="property-photos-modal" role="dialog" aria-modal="true" aria-label="Property photo preview" hidden>
+    <div class="gallery-modal__backdrop" id="property-photos-modal-backdrop"></div>
+    <div class="gallery-modal__container">
+      <button class="gallery-modal__close" id="property-photos-modal-close" type="button" aria-label="Close preview">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <button class="gallery-modal__nav gallery-modal__nav--prev" id="property-photos-modal-prev" type="button" aria-label="Previous photo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="gallery-modal__nav gallery-modal__nav--next" id="property-photos-modal-next" type="button" aria-label="Next photo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <figure class="gallery-modal__figure">
+        <p class="property-photos-modal__title" id="property-photos-modal-title"></p>
+        <div class="gallery-modal__image-wrap">
+          <img class="gallery-modal__image" id="property-photos-modal-image" src="" alt="" />
+        </div>
+        <figcaption class="gallery-modal__caption" id="property-photos-modal-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script src="js/property-shared.js" defer></script>
+  <script src="js/properties-page.js" defer></script>
+</body>
+</html>
